@@ -19,6 +19,7 @@ long duration; // To store the travel time of the sound wave
 int distance;  // To store the calculated distance
 
 void setup_device() {
+    Serial.begin(115200);
     Serial.println("--- HC-SR04 Initializing ---");
     pinMode(trigPin, OUTPUT); // The trigPin will send a pulse out
     pinMode(echoPin, INPUT);  // The echoPin will listen for a pulse in
@@ -41,7 +42,7 @@ void loop_device() {
     duration = pulseIn(echoPin, HIGH);
 
     // --- Step 3: Calculate the Distance ---
-    // Speed of sound is ~343 m/s or 0.0343 cm/µs.
+    // Speed of sound is ~343 m/s or 0.0343 cm/ s.
     // Distance = (Time * Speed) / 2  (Divide by 2 for there-and-back travel)
     distance = duration * 0.0343 / 2;
 
