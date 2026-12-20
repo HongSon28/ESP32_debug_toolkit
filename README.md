@@ -2,11 +2,6 @@
 
 Arduino tests for the sensors, readers and displays used at Escendo 2027. Find your component below, open its header for the wiring instructions, then [run the test](#run-a-test) on its own before adding it to your project.
 
-> **Before wiring**  
-> The pin numbers assume a classic ESP32 DevKit. Disconnect power before changing connections, share ground and keep GPIO signals at or below 3.3 V. Check the labels on your board because pin order varies between breakouts.
->
-> Preview renders come from [Escendo 3D Model Sensor and Components](https://github.com/Aqid2108/Escendo-3D-Model-Sensor-and-Components). Select a render to see its model, author credits and source. The seven-segment preview shows the expected output.
-
 ## Sensors
 
 | Preview | Component | Test file and library | What to check |
