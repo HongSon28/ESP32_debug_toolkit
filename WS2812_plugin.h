@@ -39,13 +39,8 @@ Adafruit_NeoPixel pixels(
   NEO_GRB + NEO_KHZ800
 );
 
-// Store RGB colours for all 16 LEDs
-uint8_t ledColors[16][3] = {
-  {255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 255, 0},
-  {255, 0, 255}, {0, 255, 255}, {255, 255, 255}, {255, 100, 0},
-  {255, 100, 0}, {255, 255, 255}, {0, 255, 255}, {255, 0, 255},
-  {255, 255, 0}, {0, 0, 255}, {0, 255, 0}, {255, 0, 0}
-};
+// Store RGB colours for all 16 LEDs (filled in setup_device)
+uint8_t ledColors[16][3] = {};
 
 // Set colour of one LED (index 0-15)
 void setPixel(int index, uint8_t r, uint8_t g, uint8_t b) {
@@ -110,12 +105,18 @@ void setup_device() {
   pixels.begin();
   pixels.setBrightness(35);
 
-  clearMatrix();
+  // Light every LED in a repeating red, green, blue sequence
+  for (int i = 0; i < WS2812_COUNT; i++) {
+    switch (i % 3) {
+      case 0: setPixel(i, 255, 0, 0); break;  // red
+      case 1: setPixel(i, 0, 255, 0); break;  // green
+      case 2: setPixel(i, 0, 0, 255); break;  // blue
+    }
+  }
   showMatrix();
 
   Serial.println("WS2812 4x4 Matrix ready");
-  Serial.println("16 LEDs initialized");
-  Serial.println("Custom RGB control enabled");
+  Serial.println("16 LEDs lit: red, green, blue, repeating");
 }
 
 // Main loop: display the stored colour pattern

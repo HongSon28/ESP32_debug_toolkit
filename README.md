@@ -26,7 +26,7 @@ Arduino tests for the sensors, readers and displays used at Escendo 2027. Find y
 | [<img src="https://raw.githubusercontent.com/Aqid2108/Escendo-3D-Model-Sensor-and-Components/main/components/tft-2.8-ili9341/preview.png" width="180" alt="ILI9341 2.8″ TFT display">](https://github.com/Aqid2108/Escendo-3D-Model-Sensor-and-Components/tree/main/components/tft-2.8-ili9341) | **ILI9341 2.8″ TFT display**<br><sub>SPI · 240 × 320 · CS 5, DC 27, RST 33, LED 32</sub> | [tft_ili9341_test.h](tft_ili9341_test.h)<br><sub>Adafruit ILI9341 and Adafruit GFX Library</sub> | Check the graphics for missing rows and incorrect colors. |
 | **`18` → `88`**<br>`00` → `99` | **Two-digit seven-segment display**<br><sub>GPIO · A–G on 12–18, digits on 21 and 22</sub> | [SevenSegment_plugin.h](SevenSegment_plugin.h)<br><sub>No extra library</sub> | Look for 18, then 88, followed by a repeating count from 00 to 99. |
 | — | **IR transmitter and receiver loopback**<br><sub>Digital · TX 25 via driver, RX 26 · 38 kHz</sub> | [IR_plugin.h](IR_plugin.h)<br><sub>IRremote by Armin Joachimsmeyer</sub> | Face TX at RX. Each NEC 0x34 frame sent every 2 s should be decoded. |
-| — | **WS2812 4×4 RGB LED matrix**<br><sub>Digital · DIN 18 · external 5 V</sub> | [WS2812_plugin.h](WS2812_plugin.h)<br><sub>Adafruit NeoPixel</sub> | Look for "WS2812 4x4 Matrix ready". The LEDs start cleared, so call `setAll()` or `setPixel()` in `setup_device()` to light them. |
+| — | **WS2812 4×4 RGB LED matrix**<br><sub>Digital · DIN 18 · external 5 V</sub> | [WS2812_plugin.h](WS2812_plugin.h)<br><sub>Adafruit NeoPixel</sub> | All 16 LEDs should light in a repeating red, green, blue sequence. A dark or wrong-coloured LED points to a bad pixel or data line. |
 
 ## Run a test
 
