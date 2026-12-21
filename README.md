@@ -28,6 +28,8 @@
 | IR Transmitter and Receiver | Digital GPIO (IR) | IRremote by Armin Joachimsmeyer |
 | YL69 Soil Moisture Sensor | Analog (ADC) | None |
 | WS2812 RGB LED 4x4 Matrix | Digital GPIO | Adafruit NeoPixel |
+| RC522 | SPI  | MFRC522 by GithubCommunity  |
+| BMP280 | I2C  | Adafruit BMP280 by Adafruit  |
 
 ## Important Notes ##
 - Ensure that all sensor connections are compatible with the ESP32's 3.3V GPIO logic.
@@ -35,3 +37,4 @@
 - Some modules may require an external power supply or voltage level shifting.
 - Install the required libraries through the Arduino IDE Library Manager before uploading.
 - Refer to the comments inside each plugin header file for wiring instructions and usage.
+
