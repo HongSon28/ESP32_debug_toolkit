@@ -1,21 +1,19 @@
-/*  This script uses the RC522 module to read an RFIC card/ tag
+#pragma once
+/*  This script uses the RC522 module to read an RFID card/ tag
     and prints its UID to the Serial Monitor
 */
 
+#include <Arduino.h>
 #include <SPI.h>
 #include <MFRC522.h>
 
-#define RST_PIN 22 // Can used any available GPIO pin 
+#define RST_PIN 22 // Can use any available GPIO pin
 #define SS_PIN 5   // VSPI uses GPIO 5 as the slave-select pin
 
 MFRC522 mfrc522(SS_PIN, RST_PIN);  // Create MFRC522 instance
 
 void setup_device() {
-    // Initialize serial communications with the PC
-    Serial.begin(115200);
-
-    while (!Serial);                    // Do nothing if no serial port is opened
-
+    // Serial is already started by debugkit.ino
     Serial.println("Initializing...");
     SPI.begin();                        // Init VSPI bus
     mfrc522.PCD_Init();                 // Init MFRC522

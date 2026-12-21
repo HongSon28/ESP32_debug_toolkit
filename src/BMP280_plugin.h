@@ -2,9 +2,8 @@
 /*
   BMP280 I2C test for ESP32_debug_toolkit
   Install Adafruit BMP280 Library and its dependencies in Library Manager.
-  In debugkit.ino replace the existing plugin include with
-  #include "BMP280_plugin.h"
-  Keep Wire.begin() and open Serial Monitor at 115200 baud.
+  In debugkit.ino set ACTIVE_PLUGIN to 8. The plugin starts I2C itself.
+  Open Serial Monitor at 115200 baud.
 
   Classic ESP32 DevKit wiring (other boards use their default Wire pins)
   VCC -> 3V3, GND -> GND, SDA/SDI -> GPIO21, SCL/SCK -> GPIO22.
@@ -32,6 +31,11 @@ namespace bmp280_debug {
 
 void setup_device() {
   using namespace bmp280_debug;
+  static bool wireStarted = false;
+  if (!wireStarted) {  // setup_device() is also called on retry
+    Wire.begin();      // default I2C pins (SDA 21, SCL 22 on classic ESP32)
+    wireStarted = true;
+  }
   address = 0;
   for (uint8_t addr = 0x76; addr <= 0x77; ++addr) {
     int id = chipId(addr);

@@ -1,3 +1,4 @@
+#pragma once
 /*
  * DHT11 Temperature & Humidity Sensor Plugin for ESP32 Debug Toolkit
  *
@@ -6,9 +7,12 @@
  *    - VCC / + -> 3.3V
  *    - GND / - -> GND
  *    - DATA    -> GPIO 23 (or any other digital pin)
+ *    A bare 4-pin DHT11 needs a 10 kOhm pull-up from DATA to 3.3V
+ *    (pin 3 is not connected). 3-pin modules already have one on board.
  * 2. Make sure the 'DHT sensor library' by Adafruit is installed.
  */
 
+#include <Arduino.h>
 #include "DHT.h"
 
 // --- Configuration ---
@@ -44,5 +48,5 @@ void loop_device() {
     Serial.print("%  |  ");
     Serial.print("Temperature: ");
     Serial.print(temperature);
-    Serial.println("°C");
+    Serial.println("Â°C");
 }

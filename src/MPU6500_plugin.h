@@ -25,13 +25,35 @@
  * Successfully tested with two I2C busses on an ESP32
  */
 MPU6500_WE myMPU6500 = MPU6500_WE(MPU6500_ADDR);
+bool mpuFound = false;
 
 void setup_device() {
-  if(!myMPU6500.init()){
-    Serial.println("MPU6500 does not respond");
+  static bool wireStarted = false;
+  if (!wireStarted) {  // setup_device() is also called on retry
+    Wire.begin();      // default I2C pins (SDA 21, SCL 22 on classic ESP32)
+    wireStarted = true;
   }
-  else{
+
+  // 1. Is anything answering at 0x68?
+  Wire.beginTransmission(MPU6500_ADDR);
+  mpuFound = (Wire.endTransmission() == 0);
+  if (!mpuFound) {
+    Serial.println("No device at I2C 0x68. Check VCC, GND, SDA, SCL (AD0 must be LOW).");
+    Serial.println("Retrying in 2 seconds.");
+    return;
+  }
+
+  // 2. Which chip is it? init() only accepts WHO_AM_I 0x70 (MPU6500).
+  bool initOK = myMPU6500.init();
+  uint8_t id = myMPU6500.whoAmI();
+  Serial.printf("WHO_AM_I: 0x%02X\n", id);
+  if (initOK) {
     Serial.println("MPU6500 is connected");
+  } else {
+    Serial.println("Chip answers but is not an MPU6500 (expected 0x70).");
+    Serial.println("  0x71 = MPU9250, 0x73 = MPU9255, 0x68 = MPU6050, other = clone.");
+    Serial.println("  Continuing: accel/gyro registers are usually compatible.");
+    myMPU6500.sleep(false);  // init() stopped early; make sure the chip is awake
   }
   
   /* The slope of the curve of acceleration vs measured values fits quite well to the theoretical 
@@ -43,7 +65,7 @@ void setup_device() {
    * depend on the positioning.
    * This function needs to be called at the beginning since it can overwrite your settings!
    */
-  Serial.println("Position you MPU6500 flat and don't move it - calibrating...");
+  Serial.println("Position your MPU6500 flat and don't move it - calibrating...");
   delay(1000);
   myMPU6500.autoOffsets();
   Serial.println("Done!");
@@ -145,6 +167,12 @@ void setup_device() {
 }
 
 void loop_device() {
+  if (!mpuFound) {
+    delay(2000);
+    setup_device();
+    return;
+  }
+
   xyzFloat gValue = myMPU6500.getGValues();
   xyzFloat gyr = myMPU6500.getGyrValues();
   float temp = myMPU6500.getTemperature();

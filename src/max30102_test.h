@@ -62,11 +62,16 @@ static uint8_t  bufIndex = 0;
 
 /* ----------------------------- API -------------------------------------- */
 void setup_max30102() {
-  Wire.begin(MAX_SDA, MAX_SCL);
+  static bool wireStarted = false;
+  if (!wireStarted) {                            // also called again on retry
+    Wire.begin(MAX_SDA, MAX_SCL);
+    wireStarted = true;
+  }
 
   if (!maxSensor.begin(Wire, I2C_SPEED_FAST)) {
     Serial.println("MAX30102 does not respond");
     Serial.println("  Check VIN, GND, SDA, SCL wiring and the pin numbers.");
+    Serial.println("  Retrying in 2 seconds.");
     return;
   }
   maxOK = true;
@@ -89,7 +94,11 @@ void setup_max30102() {
 }
 
 void loop_max30102() {
-  if (!maxOK) return;
+  if (!maxOK) {
+    delay(2000);
+    setup_max30102();
+    return;
+  }
 
   maxSensor.check();                             // pull new samples from the sensor
   while (maxSensor.available()) {

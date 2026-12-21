@@ -70,7 +70,11 @@ static float countsToMicroTesla(int counts) {
 
 /* ----------------------------- API -------------------------------------- */
 void setup_qmc5883() {
-  Wire.begin(QMC_SDA, QMC_SCL);
+  static bool wireStarted = false;
+  if (!wireStarted) {                    // also called again on retry
+    Wire.begin(QMC_SDA, QMC_SCL);
+    wireStarted = true;
+  }
 
   Serial.println("Scanning I2C...");
   if (i2cFound(QMC5883L_ADDR)) {
@@ -86,7 +90,10 @@ void setup_qmc5883() {
     Serial.println("QMC5883 does not respond");
     Serial.println("  Check VCC, GND, SDA, SCL wiring and the pin numbers.");
   }
-  if (!qmcOK) return;
+  if (!qmcOK) {
+    Serial.println("  Retrying in 2 seconds.");
+    return;
+  }
 
   compass.init();
 
@@ -113,7 +120,11 @@ void setup_qmc5883() {
 }
 
 void loop_qmc5883() {
-  if (!qmcOK) return;
+  if (!qmcOK) {
+    delay(2000);
+    setup_qmc5883();
+    return;
+  }
   if (millis() - qmcLast < QMC_INTERVAL_MS) return;
   qmcLast = millis();
 
