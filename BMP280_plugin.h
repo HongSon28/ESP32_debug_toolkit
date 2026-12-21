@@ -44,6 +44,12 @@ void setup_device() {
     }
     if (sensor.begin(addr)) {
       address = addr;
+      // More oversampling and filtering reduce noise but respond more slowly.
+      sensor.setSampling(Adafruit_BMP280::MODE_NORMAL,
+                         Adafruit_BMP280::SAMPLING_X2,    // temperature
+                         Adafruit_BMP280::SAMPLING_X16,   // pressure
+                         Adafruit_BMP280::FILTER_X16,
+                         Adafruit_BMP280::STANDBY_MS_500);
       Serial.println("BMP280 connected");
       delay(100);
       return;
