@@ -12,15 +12,14 @@
 
 const int MQ135_PIN = 34;
 
-void setup() {
-  Serial.begin(115200);
+void setup_device() {
   analogReadResolution(12);
   analogSetPinAttenuation(MQ135_PIN, ADC_11db);
 
   Serial.println("MQ135 Gas Sensor Ready!");
 }
 
-void loop() {
+void loop_device() {
   int raw = analogRead(MQ135_PIN);
   int mv = analogReadMilliVolts(MQ135_PIN);
 
